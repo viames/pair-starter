@@ -1,0 +1,19 @@
+name: Test the starter
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  http:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        php: ['8.4', '8.5']
+    steps:
+      - uses: actions/checkout@v7
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: curl, intl, mbstring, pdo_mysql
+          coverage: none
+      - run: composer install --no-progress --no-interaction
+      - run: composer test

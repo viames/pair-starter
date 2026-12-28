@@ -1,0 +1,17 @@
+{
+	"name": "viames/pair-starter",
+	"type": "project",
+	"description": "Start a Pair 5 PHP app with a working health endpoint and a tested customers API. No database needed for the demo.",
+	"license": "MIT",
+	"homepage": "https://github.com/viames/pair-starter",
+	"require": {
+		"php": "^8.4.1",
+		"viames/pair": "5.0.0-alpha.2"
+	},
+	"scripts": {
+		"test": "@php tests/http.php"
+	},
+	"config": {
+		"allow-plugins": false
+	}
+}

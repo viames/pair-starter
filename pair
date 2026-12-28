@@ -1,0 +1,39 @@
+#!/usr/bin/env php
+<?php
+
+declare(strict_types=1);
+
+// Always serve the public directory and bind exclusively to the local machine.
+chdir(__DIR__);
+if ('serve' !== ($argv[1] ?? null)) {
+	require __DIR__ . '/vendor/bin/pair';
+	exit(0);
+}
+
+$port = filter_var($argv[2] ?? '8080', FILTER_VALIDATE_INT, ['options' => ['min_range' => 1024, 'max_range' => 65535]]);
+if (!$port or $argc > 3) {
+	fwrite(STDERR, "Usage: php pair serve [port]\n");
+	exit(1);
+}
+if (!is_file('vendor/autoload.php')) {
+	fwrite(STDERR, "Run composer install first.\n");
+	exit(1);
+}
+
+// The demo configuration has no secrets. Never replace application settings.
+if (!file_exists('.env')) {
+	$config = fopen('.env', 'x');
+	if (!$config or false === fwrite($config, file_get_contents('.env.example'))) {
+		throw new RuntimeException('Cannot initialize .env');
+	}
+	fclose($config);
+}
+if (!is_dir('temp') and !mkdir('temp', 0700, true)) {
+	throw new RuntimeException('Cannot initialize temp');
+}
+
+$server = [PHP_BINARY, '-S', '127.0.0.1:' . $port, '-t', 'public', 'public/index.php'];
+if (function_exists('pcntl_exec')) {
+	pcntl_exec(PHP_BINARY, array_slice($server, 1));
+}
+exit(proc_close(proc_open($server, [STDIN, STDOUT, STDERR], $pipes)));

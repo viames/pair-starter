@@ -1,0 +1,219 @@
+{
+	"openapi": "3.0.3",
+	"info": {
+		"title": "Pair starter",
+		"version": "1.0.0"
+	},
+	"components": {
+		"securitySchemes": {
+			"demoKey": {
+				"type": "apiKey",
+				"in": "header",
+				"name": "X-Api-Key"
+			}
+		}
+	},
+	"paths": {
+		"/api/health": {
+			"get": {
+				"summary": "Check the local API",
+				"responses": {
+					"200": {
+						"description": "Healthy",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"required": [
+										"ok"
+									],
+									"properties": {
+										"ok": {
+											"type": "boolean"
+										}
+									},
+									"additionalProperties": false
+								}
+							}
+						}
+					},
+					"401": {
+						"description": "Missing or invalid credentials",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"required": [
+										"error"
+									],
+									"properties": {
+										"error": {
+											"type": "string"
+										}
+									},
+									"additionalProperties": false
+								}
+							}
+						}
+					},
+					"405": {
+						"description": "GET only",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"required": [
+										"error"
+									],
+									"properties": {
+										"error": {
+											"type": "string"
+										}
+									},
+									"additionalProperties": false
+								}
+							}
+						}
+					}
+				}
+			}
+		},
+		"/api/customers": {
+			"get": {
+				"summary": "List sample customers",
+				"security": [
+					{
+						"demoKey": []
+					}
+				],
+				"parameters": [
+					{
+						"name": "page",
+						"in": "query",
+						"schema": {
+							"type": "integer",
+							"minimum": 1,
+							"maximum": 999999,
+							"default": 1
+						}
+					},
+					{
+						"name": "limit",
+						"in": "query",
+						"schema": {
+							"type": "integer",
+							"minimum": 1,
+							"maximum": 10,
+							"default": 2
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"description": "Customer page",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"required": [
+										"data",
+										"page",
+										"total"
+									],
+									"properties": {
+										"data": {
+											"type": "array",
+											"items": {
+												"type": "object",
+												"required": [
+													"id",
+													"name"
+												],
+												"properties": {
+													"id": {
+														"type": "integer",
+														"minimum": 1
+													},
+													"name": {
+														"type": "string"
+													}
+												},
+												"additionalProperties": false
+											}
+										},
+										"page": {
+											"type": "integer",
+											"minimum": 1
+										},
+										"total": {
+											"type": "integer",
+											"minimum": 0
+										}
+									},
+									"additionalProperties": false
+								}
+							}
+						}
+					},
+					"401": {
+						"description": "Missing or invalid credentials",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"required": [
+										"error"
+									],
+									"properties": {
+										"error": {
+											"type": "string"
+										}
+									},
+									"additionalProperties": false
+								}
+							}
+						}
+					},
+					"405": {
+						"description": "GET only",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"required": [
+										"error"
+									],
+									"properties": {
+										"error": {
+											"type": "string"
+										}
+									},
+									"additionalProperties": false
+								}
+							}
+						}
+					},
+					"422": {
+						"description": "Invalid pagination",
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"required": [
+										"error"
+									],
+									"properties": {
+										"error": {
+											"type": "string"
+										}
+									},
+									"additionalProperties": false
+								}
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+}
