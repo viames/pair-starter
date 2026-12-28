@@ -1,5 +1,7 @@
 # Pair 5 starter
 
+The main branch uses the Pair 5 development snapshot `419cd414`. Released versions keep their own framework requirement.
+
 **Build blazing-fast PHP apps with coding agents**
 
 A small, runnable Pair 5 preview for PHP 8.4.1+ and Composer 2. Install PHP
