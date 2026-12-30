@@ -1,6 +1,6 @@
 # Pair 5 starter
 
-The main branch uses the Pair 5 development snapshot `419cd414`. Released versions keep their own framework requirement.
+This preview installs the full `viames/pair` package at `5.0.0-alpha.3`.
 
 **Build blazing-fast PHP apps with coding agents**
 
@@ -9,7 +9,7 @@ curl, intl, json, mbstring, PDO and pdo_mysql. The demo uses synthetic
 customers and needs no running database or frontend build.
 
 ```sh
-composer create-project viames/pair-starter my-app 5.0.0-alpha.2
+composer create-project viames/pair-starter my-app 5.0.0-alpha.3
 cd my-app
 php pair serve
 ```
@@ -22,7 +22,7 @@ Run `composer test` to exercise each route with a short-lived local key.
 If the starter is still being indexed, use Composer with its public Git repository.
 
 ```sh
-composer create-project --repository='{"type":"vcs","url":"https://github.com/viames/pair-starter"}' viames/pair-starter my-app 5.0.0-alpha.2
+composer create-project --repository='{"type":"vcs","url":"https://github.com/viames/pair-starter"}' viames/pair-starter my-app 5.0.0-alpha.3
 ```
 
 ## Try the customers API
