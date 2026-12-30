@@ -6,7 +6,7 @@
 	"homepage": "https://github.com/viames/pair-starter",
 	"require": {
 		"php": "^8.4.1",
-		"viames/pair": "5.0.0-alpha.3"
+		"viames/pair": "5.0.0-alpha.4"
 	},
 	"scripts": {
 		"test": "@php tests/http.php"

@@ -1,6 +1,6 @@
 # Pair 5 starter
 
-This preview installs the full `viames/pair` package at `5.0.0-alpha.3`.
+This preview installs the full `viames/pair` package at `5.0.0-alpha.4`.
 
 **Build blazing-fast PHP apps with coding agents**
 
@@ -9,7 +9,7 @@ curl, intl, json, mbstring, PDO and pdo_mysql. The demo uses synthetic
 customers and needs no running database or frontend build.
 
 ```sh
-composer create-project viames/pair-starter my-app 5.0.0-alpha.3
+composer create-project viames/pair-starter my-app 5.0.0-alpha.4
 cd my-app
 php pair serve
 ```
@@ -22,7 +22,7 @@ Run `composer test` to exercise each route with a short-lived local key.
 If the starter is still being indexed, use Composer with its public Git repository.
 
 ```sh
-composer create-project --repository='{"type":"vcs","url":"https://github.com/viames/pair-starter"}' viames/pair-starter my-app 5.0.0-alpha.3
+composer create-project --repository='{"type":"vcs","url":"https://github.com/viames/pair-starter"}' viames/pair-starter my-app 5.0.0-alpha.4
 ```
 
 ## Try the customers API
@@ -84,7 +84,7 @@ This project runs on loopback with the PHP development server. The front
 controller explicitly allows only the demo routes. Before adding an application,
 replace the synthetic data and demo guard with your authorization policy,
 configure routing, storage, HTTPS and a production HTTP server. Keep credentials
-and logs outside `public/`. The [full starter for stable Pair 4](https://github.com/viames/pair_boilerplate)
+and logs outside `public/`. The [full starter for stable Pair 4](https://github.com/viames/pair_boilerplate/tree/4.0.0)
 remains available separately.
 
-[Framework](https://github.com/viames/pair/tree/v5) · [Benchmark](https://viames.github.io/pair/docs/benchmarks/pair-5/) · [Security](https://github.com/viames/pair/security/policy)
+[Framework](https://github.com/viames/pair/tree/5.0.0-alpha.4) · [Benchmark](https://viames.github.io/pair/docs/benchmarks/pair-5/) · [Security](https://github.com/viames/pair/security/policy)
